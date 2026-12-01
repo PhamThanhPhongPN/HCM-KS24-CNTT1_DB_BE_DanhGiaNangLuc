@@ -1,8 +1,8 @@
 # Bài làm CinemaBox – Database + Backend
 
-Họ tên:
-Mã sinh viên:
-Lớp:
+Họ tên: Phạm Thanh Phong
+Mã sinh viên: N24DTCN120
+Lớp: HCM-KS24-CNTT1
 
 ## Pha 1 (không dùng AI)
 
