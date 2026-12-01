@@ -60,4 +60,24 @@ public class BookingService {
         Booking saved = bookingRepository.save(booking);
         return BookingResponse.from(saved);
     }
+
+    @Transactional
+    public BookingResponse cancel(Long id) {
+        Booking booking = bookingRepository.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy vé id=" + id));
+
+        if (!"CONFIRMED".equals(booking.getStatus())) {
+            throw new InvalidStateException("Chỉ có thể huỷ vé ở trạng thái CONFIRMED");
+        }
+
+        Showtime showtime = showtimeRepository.findByIdForUpdate(booking.getShowtime().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy suất chiếu"));
+
+        showtime.setAvailableSeats(showtime.getAvailableSeats() + booking.getQuantity());
+        showtimeRepository.save(showtime);
+
+        booking.setStatus("CANCELLED");
+        Booking saved = bookingRepository.save(booking);
+        return BookingResponse.from(saved);
+    }
 }
